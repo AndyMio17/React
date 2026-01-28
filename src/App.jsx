@@ -1,0 +1,18 @@
+import { useState } from 'react'
+import reactLogo from './assets/react.svg'
+import viteLogo from '/vite.svg'
+import './App.css'
+import Home from './pages/Home.jsx'
+
+function App() {
+  const nombreApp = "Mi tienda MERN";
+  const fecha = new Date().toLocaleDateString();
+
+  return (
+    <div className="App">
+      <Home />
+    </div>
+  )
+}
+
+export default App
