@@ -3,6 +3,9 @@ import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 import Home from './pages/Home.jsx'
+import ProductList from './components/ProductList.jsx'
+import WeatherApp from './components/WeatherApp.jsx'
+import ValidarCupon from './components/ValidarCupon.jsx'
 
 function App() {
   const nombreApp = "Mi tienda MERN";
@@ -10,7 +13,7 @@ function App() {
 
   return (
     <div className="App">
-      <Home />
+      <ValidarCupon></ValidarCupon>
     </div>
   )
 }

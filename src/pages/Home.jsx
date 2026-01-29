@@ -1,52 +1,35 @@
 import { useState, useEffect } from "react"; // 1. Importar el Hook
-import { obtenerTareasFicticias } from "../services/api.js";
-import Tarea from "../components/Tarea.jsx";
-import FormularioTarea from "../components/FormularioTarea.jsx";
+
 
 function Home() {
-    // Estado para guardar la lista de tareas
-    const [lista, setLista] = useState([]); // Empezamos con la lista vacía
-    const [cargando, setCargando] = useState(true); // Para mostrar un mensaje de espera
+    const [user, setUser] = useState(null); // 2. Definir el estado
+    const [isloading, setIsLoading] = useState(true); // Estado de carga
+    const [error, setError] = useState(null) // Estado de error
 
-    // 2. Usar useEffect para pedir los datos
     useEffect(() => {
-        console.log("El componente se cargó. Pidiendo datos...");
-        fetch('https://jsonplaceholder.typicode.com/todos?_limit=5')
-        .then(respuesta => respuesta.json())
-        .then(datos => {
-            // Adaptamos los datos de la API a nuestro componente
-            const tareasAdaptadas = datos.map(t => ({
-                id: t.id,
-                texto: t.title,
-                completada: t.completed
-            }));
+        fetch("https://jsonplaceholder.typicode.com/users/1") // 3. Usar useEffect para cargar datos
+            .then((res) => { // Manejo de errores
+                if(!res.ok) throw new Error('Error al conectar con el servidor');
+                return res.json(); // 4. Parsear la respuesta como JSON
+            })
+            .then((data) => { // 5. Actualizar el estado con los datos recibidos
+                setUser(data); // 6. Actualizar el estado de usuario
+                setIsLoading(false); // Actualizar el estado de carga
+            })
+            .catch((err) => { // Manejo de errores
+                setError(err.message); //   Actualizar el estado de error
+                setIsLoading(false); // Actualizar el estado de carga
+            });
+    },[]);
 
-            setLista(tareasAdaptadas);
-            setCargando(false); // Ya tenemos los datos, quitamos el "Cargando..."
-        });
-    }, []); // 👈 IMPORTANTE: El [] vacío significa "ejecuta esto solo UNA vez al cargar"
-
-
-    const agregarTareaALista = (nuevaTarea) => {
-        // IMPORTANTE: En React nunca usamos .push(). 
-        // Creamos una COPIA de la lista anterior y le sumamos la nueva.
-        setLista([nuevaTarea, ...lista]); // los tres puntos "..." hacen la copia
-    };
+    if (isloading) return <h1>Cargando Perfil...</h1>;
+    if (error) return <p style={{ color: 'red' }}>Error: {error}</p>;
 
     return (
-        <div style={{ padding: '20px' }}>
-            <h1>MERN Stack: Datos desde el Servidor</h1>
-            {/* Pasamos la función como una Prop */}
-            <FormularioTarea alAgregar={agregarTareaALista}></FormularioTarea>
-
-            {cargando ? (
-                <p>Cargando tareas desde la nube...</p>
-            ): (
-                lista.map((item) => 
-                <Tarea key={item.id} datos={item}></Tarea>)
-            )}
-
-        </div>     
+        <div>
+            <h1>{user.name}</h1> // el user lo usamos cuando ya esta cargado el estado que esta en useState
+            <p>Email: {user.email}</p>
+        </div>
     );
 }
 
